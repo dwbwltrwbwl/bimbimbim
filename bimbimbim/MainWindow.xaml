@@ -1,0 +1,15 @@
+﻿<Window x:Class="bimbimbim.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:bimbimbim"
+        mc:Ignorable="d"
+        Title="ООО Обувь" Height="450" Width="800" Icon="/image/Icon.png">
+    <Grid>
+        <Frame x:Name="frameMain" Content="Frame"/>
+        <Rectangle HorizontalAlignment="Center" Height="100" Stroke="Black" VerticalAlignment="Top" Width="800" Fill="Chartreuse"/>
+        <Image HorizontalAlignment="Left" Height="78" Margin="10,10,0,0" VerticalAlignment="Top" Width="86" Stretch="Fill" Source="/image/Icon.png"/>
+
+    </Grid>
+</Window>
