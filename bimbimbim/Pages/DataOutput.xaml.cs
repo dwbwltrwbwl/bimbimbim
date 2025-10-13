@@ -1,4 +1,5 @@
-﻿using System;
+﻿using bimbimbim.ApplicationData;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,9 +21,12 @@ namespace bimbimbim.Pages
     /// </summary>
     public partial class DataOutput : Page
     {
+        private List<tovary> allTovaries;
         public DataOutput()
         {
             InitializeComponent();
+            allTovaries = AppConnect.model01.tovary.ToList();
+            listTovaries.ItemsSource = allTovaries;
         }
     }
 }

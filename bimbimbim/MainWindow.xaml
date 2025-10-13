@@ -7,9 +7,15 @@
         mc:Ignorable="d"
         Title="ООО Обувь" Height="450" Width="800" Icon="/image/Icon.png">
     <Grid>
-        <Frame x:Name="frameMain" Content="Frame"/>
-        <Rectangle HorizontalAlignment="Center" Height="100" Stroke="Black" VerticalAlignment="Top" Width="800" Fill="Chartreuse"/>
-        <Image HorizontalAlignment="Left" Height="78" Margin="10,10,0,0" VerticalAlignment="Top" Width="86" Stretch="Fill" Source="/image/Icon.png"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Background="Chartreuse" Orientation="Horizontal">
+            <Image HorizontalAlignment="Left" Height="78" Margin="10,0,0,0" VerticalAlignment="Center" Width="86" Stretch="Fill" Source="/image/Icon.png"/>
+        </StackPanel>
+        <Frame x:Name="frameMain" Content="Frame" Grid.Row="1"/>
 
     </Grid>
 </Window>

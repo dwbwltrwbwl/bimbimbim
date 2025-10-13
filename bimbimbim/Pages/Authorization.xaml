@@ -15,6 +15,7 @@
         <PasswordBox x:Name="PBPassword" HorizontalAlignment="Center" Margin="0,272,0,0" VerticalAlignment="Top" Width="228" FontSize="18" FontFamily="Times New Roman"/>
         <Button x:Name="ButtonLogIn" HorizontalAlignment="Center" Margin="0,306,0,0" VerticalAlignment="Top" Content="Войти" FontSize="18" FontFamily="Times New Roman" Width="228" Click="ButtonLogIn_Click"/>
         <TextBlock HorizontalAlignment="Center" Margin="0,113,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Text="Авторизация" FontSize="36" FontFamily="Times New Roman"/>
+        <TextBlock HorizontalAlignment="Center" Margin="0,365,0,0" TextWrapping="Wrap" VerticalAlignment="Top" FontSize="18" FontFamily="Times New Roman"><Hyperlink Click="Hyperlink_Click">Войти как гость</Hyperlink></TextBlock>
 
     </Grid>
 </Page>

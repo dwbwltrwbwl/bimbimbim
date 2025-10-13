@@ -9,6 +9,61 @@
       Title="DataOutput">
 
     <Grid>
-        
+        <ListView x:Name="listTovaries">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <WrapPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="400"/>
+                                <ColumnDefinition Width="200"/>
+                            </Grid.ColumnDefinitions>
+                            <Border BorderBrush="Black" BorderThickness="1">
+                                <Image Grid.Column="0" Source="{Binding CurrentPhoto}"></Image>
+                            </Border>
+                            <StackPanel Grid.Column="1" Orientation="Vertical">
+                                <TextBlock FontSize="18" FontFamily="Times New Roman">
+                                    <Run Text="{Binding categories.category_name}"/>
+                                    <Run Text=" | "/>
+                                    <Run Text="{Binding naimenovanies.naimenovanie}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="18" FontFamily="Times New Roman" TextWrapping="Wrap">
+                                    <Run Text="Описание товара: "/>
+                                    <Run Text="{Binding description}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="18" FontFamily="Times New Roman">
+                                    <Run Text="Производитель: "/>
+                                    <Run Text="{Binding manufacturers.manufacturer_name}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="18" FontFamily="Times New Roman">
+                                    <Run Text="Поставщик: "/>
+                                    <Run Text="{Binding supplier.supplier_name}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="18" FontFamily="Times New Roman">
+                                    <Run Text="Цена: "/>
+                                    <Run Text="{Binding price}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="18" FontFamily="Times New Roman">
+                                    <Run Text="Единица измерения: "/>
+                                    <Run Text="{Binding ed_izms.ed_izm_name}"/>
+                                </TextBlock>
+                                <TextBlock FontSize="18" FontFamily="Times New Roman">
+                                    <Run Text="Количество на складе: "/>
+                                    <Run Text="{Binding count_sklad}"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Vertical">
+                                <TextBlock FontSize="18" FontFamily="Times New Roman" TextWrapping="Wrap" >
+                                    <Run Text="Действующая скидка: "/>
+                                    <Run Text="{Binding discount}"/>
+                                    <Run Text="%"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+                    </WrapPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
     </Grid>
 </Page>

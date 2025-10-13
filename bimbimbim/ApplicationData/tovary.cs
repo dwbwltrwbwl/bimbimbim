@@ -14,6 +14,16 @@ namespace bimbimbim.ApplicationData
     
     public partial class tovary
     {
+        public string CurrentPhoto
+        {
+            get
+            {
+                if (String.IsNullOrEmpty(image) || String.IsNullOrWhiteSpace(image))
+                    return @"\Images\nofoto.jpg";
+                else
+                    return @"\image\" + image;
+            }
+        }
         public int id_tovar { get; set; }
         public string articul { get; set; }
         public Nullable<int> id_naimenovanie { get; set; }
