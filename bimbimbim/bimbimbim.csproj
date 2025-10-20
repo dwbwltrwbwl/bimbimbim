@@ -196,6 +196,7 @@
       <DependentUpon>Model1.edmx</DependentUpon>
       <LastGenOutput>Model1.cs</LastGenOutput>
     </Content>
+    <Resource Include="image\picture.png" />
     <Resource Include="image\1.jpg" />
     <Resource Include="image\10.jpg" />
     <Resource Include="image\2.jpg" />

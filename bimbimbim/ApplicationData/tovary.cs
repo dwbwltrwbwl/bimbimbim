@@ -19,7 +19,7 @@ namespace bimbimbim.ApplicationData
             get
             {
                 if (String.IsNullOrEmpty(image) || String.IsNullOrWhiteSpace(image))
-                    return @"\Images\nofoto.jpg";
+                    return @"\image\picture.png";
                 else
                     return @"\image\" + image;
             }
@@ -42,5 +42,6 @@ namespace bimbimbim.ApplicationData
         public virtual manufacturers manufacturers { get; set; }
         public virtual naimenovanies naimenovanies { get; set; }
         public virtual suppliers suppliers { get; set; }
+        public string BackgroundColor { get; internal set; }
     }
 }

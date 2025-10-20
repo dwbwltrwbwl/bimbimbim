@@ -37,6 +37,7 @@ namespace bimbimbim.Pages
                 }
                 else
                 {
+                    AppConnect.CurrentUserId = userObj.id_user;
                     switch (userObj.id_role)
                     {
                         case 1:
@@ -62,6 +63,7 @@ namespace bimbimbim.Pages
         }
         private void Hyperlink_Click(object sender, RoutedEventArgs e)
         {
+            AppConnect.CurrentUserId = 0;
             NavigationService.Navigate(new Pages.DataOutput());
         }
     }

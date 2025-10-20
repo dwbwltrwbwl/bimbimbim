@@ -10,5 +10,6 @@ namespace bimbimbim.ApplicationData
     {
         public static bimbimbimEntities1 model01;
         public static int idRole;
+        public static int CurrentUserId { get; set; }
     }
 }
