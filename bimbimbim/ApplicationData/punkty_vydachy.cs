@@ -14,7 +14,16 @@ namespace bimbimbim.ApplicationData
     
     public partial class punkty_vydachy
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public punkty_vydachy()
+        {
+            this.zakazy = new HashSet<zakazy>();
+        }
+    
         public int id_punkt { get; set; }
         public string address { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<zakazy> zakazy { get; set; }
     }
 }

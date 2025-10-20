@@ -22,6 +22,7 @@ namespace bimbimbim.Pages
     public partial class DataOutput : Page
     {
         private List<tovary> allTovaries;
+        private List<tovary> filteredTovaries;
         private int currentUserRole;
         public DataOutput()
         {
@@ -85,32 +86,44 @@ namespace bimbimbim.Pages
                                 MessageBoxImage.Warning);
                 return;
             }
-            var confirmResult = MessageBox.Show("Вы уверены, что хотите удалить товар и все связанные с ним продажи?",
-                                                "Подтверждение удаления", MessageBoxButton.YesNo,
+
+            var confirmResult = MessageBox.Show("Вы уверены, что хотите удалить товар?",
+                                                "Подтверждение удаления",
+                                                MessageBoxButton.YesNo,
                                                 MessageBoxImage.Question);
             if (confirmResult != MessageBoxResult.Yes)
                 return;
+
             try
             {
                 var selectedTovar = (tovary)listTovaries.SelectedItem;
                 int tovarId = selectedTovar.id_tovar;
                 var productToDelete = AppConnect.model01.tovary
                     .FirstOrDefault(p => p.id_tovar == tovarId);
+
                 if (productToDelete != null)
                 {
-                    var relatedSales = AppConnect.model01.sales
-                        .Where(s => s.id_tovar == tovarId)
+                    var relatedOrders = AppConnect.model01.zakazy
+                        .Where(z => z.id_tovar == tovarId)
                         .ToList();
-                    if (relatedSales.Any())
+
+                    if (relatedOrders.Any())
                     {
-                        AppConnect.model01.sales.RemoveRange(relatedSales);
+                        MessageBox.Show("Невозможно удалить товар, так как он присутствует в заказах.\n" +
+                                       "Сначала удалите связанные заказы.",
+                                        "Ошибка удаления",
+                                        MessageBoxButton.OK,
+                                        MessageBoxImage.Error);
+                        return;
                     }
+
                     AppConnect.model01.tovary.Remove(productToDelete);
                     AppConnect.model01.SaveChanges();
                     allTovaries.Remove(selectedTovar);
                     listTovaries.ItemsSource = null;
                     listTovaries.ItemsSource = allTovaries;
-                    MessageBox.Show("Продукт и все связанные продажи успешно удалены!",
+
+                    MessageBox.Show("Продукт успешно удален!",
                                     "Успех",
                                     MessageBoxButton.OK,
                                     MessageBoxImage.Information);
@@ -125,5 +138,6 @@ namespace bimbimbim.Pages
                                 MessageBoxImage.Error);
             }
         }
+
     }
 }

@@ -22,5 +22,9 @@ namespace bimbimbim.ApplicationData
         public Nullable<int> id_user { get; set; }
         public Nullable<int> kod_poluch { get; set; }
         public Nullable<int> id_status { get; set; }
+        public Nullable<int> id_tovar { get; set; }
+    
+        public virtual punkty_vydachy punkty_vydachy { get; set; }
+        public virtual statuses statuses { get; set; }
     }
 }

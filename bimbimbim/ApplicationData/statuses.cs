@@ -14,7 +14,16 @@ namespace bimbimbim.ApplicationData
     
     public partial class statuses
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public statuses()
+        {
+            this.zakazy = new HashSet<zakazy>();
+        }
+    
         public int id_status { get; set; }
         public string status_name { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<zakazy> zakazy { get; set; }
     }
 }

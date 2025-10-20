@@ -22,6 +22,8 @@
         <AssociationConnector Association="bimbimbimModel.FK_tovary_manufacturers" ManuallyRouted="false" />
         <AssociationConnector Association="bimbimbimModel.FK_tovary_naimenovanies" ManuallyRouted="false" />
         <AssociationConnector Association="bimbimbimModel.FK_tovary_suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="bimbimbimModel.FK_zakazy_punkty_vydachy" />
+        <AssociationConnector Association="bimbimbimModel.FK_zakazy_statuses" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

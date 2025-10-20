@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище bimbimbimModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="Хранилище bimbimbimModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="categories">
           <Key>
             <PropertyRef Name="id_category" />
@@ -110,6 +110,7 @@
           <Property Name="id_user" Type="int" />
           <Property Name="kod_poluch" Type="int" />
           <Property Name="id_status" Type="int" />
+          <Property Name="id_tovar" Type="int" />
         </EntityType>
         <Association Name="FK_tovary_categories">
           <End Role="categories" Type="Self.categories" Multiplicity="0..1" />
@@ -171,6 +172,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_zakazy_punkty_vydachy">
+          <End Role="punkty_vydachy" Type="Self.punkty_vydachy" Multiplicity="0..1" />
+          <End Role="zakazy" Type="Self.zakazy" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="punkty_vydachy">
+              <PropertyRef Name="id_punkt" />
+            </Principal>
+            <Dependent Role="zakazy">
+              <PropertyRef Name="id_punkt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_zakazy_statuses">
+          <End Role="statuses" Type="Self.statuses" Multiplicity="0..1" />
+          <End Role="zakazy" Type="Self.zakazy" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="statuses">
+              <PropertyRef Name="id_status" />
+            </Principal>
+            <Dependent Role="zakazy">
+              <PropertyRef Name="id_status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="Хранилище bimbimbimModelContainer">
           <EntitySet Name="categories" EntityType="Self.categories" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ed_izms" EntityType="Self.ed_izms" Schema="dbo" store:Type="Tables" />
@@ -204,9 +229,16 @@
             <End Role="suppliers" EntitySet="suppliers" />
             <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
+          <AssociationSet Name="FK_zakazy_punkty_vydachy" Association="Self.FK_zakazy_punkty_vydachy">
+            <End Role="punkty_vydachy" EntitySet="punkty_vydachy" />
+            <End Role="zakazy" EntitySet="zakazy" />
+          </AssociationSet>
+          <AssociationSet Name="FK_zakazy_statuses" Association="Self.FK_zakazy_statuses">
+            <End Role="statuses" EntitySet="statuses" />
+            <End Role="zakazy" EntitySet="zakazy" />
+          </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="bimbimbimModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -248,6 +280,7 @@
           </Key>
           <Property Name="id_punkt" Type="Int32" Nullable="false" />
           <Property Name="address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="zakazy" Relationship="bimbimbimModel.FK_zakazy_punkty_vydachy" FromRole="punkty_vydachy" ToRole="zakazy" />
         </EntityType>
         <EntityType Name="roles">
           <Key>
@@ -262,6 +295,7 @@
           </Key>
           <Property Name="id_status" Type="Int32" Nullable="false" />
           <Property Name="status_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="zakazy" Relationship="bimbimbimModel.FK_zakazy_statuses" FromRole="statuses" ToRole="zakazy" />
         </EntityType>
         <EntityType Name="suppliers">
           <Key>
@@ -325,6 +359,9 @@
           <Property Name="id_user" Type="Int32" />
           <Property Name="kod_poluch" Type="Int32" />
           <Property Name="id_status" Type="Int32" />
+          <Property Name="id_tovar" Type="Int32" />
+          <NavigationProperty Name="punkty_vydachy" Relationship="bimbimbimModel.FK_zakazy_punkty_vydachy" FromRole="zakazy" ToRole="punkty_vydachy" />
+          <NavigationProperty Name="statuses" Relationship="bimbimbimModel.FK_zakazy_statuses" FromRole="zakazy" ToRole="statuses" />
         </EntityType>
         <Association Name="FK_tovary_categories">
           <End Role="categories" Type="Self.categories" Multiplicity="0..1" />
@@ -419,7 +456,39 @@
             <End Role="suppliers" EntitySet="suppliers" />
             <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
+          <AssociationSet Name="FK_zakazy_punkty_vydachy" Association="bimbimbimModel.FK_zakazy_punkty_vydachy">
+            <End Role="punkty_vydachy" EntitySet="punkty_vydachy" />
+            <End Role="zakazy" EntitySet="zakazy" />
+          </AssociationSet>
+          <AssociationSet Name="FK_zakazy_statuses" Association="bimbimbimModel.FK_zakazy_statuses">
+            <End Role="statuses" EntitySet="statuses" />
+            <End Role="zakazy" EntitySet="zakazy" />
+          </AssociationSet>
         </EntityContainer>
+        <Association Name="FK_zakazy_punkty_vydachy">
+          <End Type="bimbimbimModel.punkty_vydachy" Role="punkty_vydachy" Multiplicity="0..1" />
+          <End Type="bimbimbimModel.zakazy" Role="zakazy" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="punkty_vydachy">
+              <PropertyRef Name="id_punkt" />
+            </Principal>
+            <Dependent Role="zakazy">
+              <PropertyRef Name="id_punkt" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_zakazy_statuses">
+          <End Type="bimbimbimModel.statuses" Role="statuses" Multiplicity="0..1" />
+          <End Type="bimbimbimModel.zakazy" Role="zakazy" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="statuses">
+              <PropertyRef Name="id_status" />
+            </Principal>
+            <Dependent Role="zakazy">
+              <PropertyRef Name="id_status" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -533,6 +602,7 @@
           <EntitySetMapping Name="zakazy">
             <EntityTypeMapping TypeName="bimbimbimModel.zakazy">
               <MappingFragment StoreEntitySet="zakazy">
+                <ScalarProperty Name="id_tovar" ColumnName="id_tovar" />
                 <ScalarProperty Name="id_zakaz" ColumnName="id_zakaz" />
                 <ScalarProperty Name="articul" ColumnName="articul" />
                 <ScalarProperty Name="date_zakaz" ColumnName="date_zakaz" />
