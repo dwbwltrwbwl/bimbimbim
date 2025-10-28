@@ -19,6 +19,20 @@ namespace bimbimbim.ApplicationData
         {
             this.orders = new HashSet<orders>();
         }
+        public string CurrentPhoto
+        {
+            get
+            {
+                if (String.IsNullOrEmpty(image) || String.IsNullOrWhiteSpace(image))
+                {
+                    return @"\Res\picture.png";
+                }
+                else
+                {
+                    return @"\Res\" + image;
+                }
+            }
+        }
     
         public int idTovar { get; set; }
         public string articul { get; set; }

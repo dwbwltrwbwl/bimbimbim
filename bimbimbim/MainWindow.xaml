@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:bimbimbim"
         mc:Ignorable="d"
-        Title="Авторизация" Height="650" Width="850" Icon="/Res/Icon.png">
+        Title="ООО Обувь" Height="650" Width="850" Icon="/Res/Icon.png">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="100"/>

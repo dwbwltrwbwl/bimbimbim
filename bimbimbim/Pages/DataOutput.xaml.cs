@@ -1,4 +1,5 @@
 ﻿using bimbimbim.ApplicationData;
+using bimbimbim.Statics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,27 +26,21 @@ namespace bimbimbim.Pages
         public DataOutput()
         {
             InitializeComponent();
-            allTovaries = AppConnect.model01.tovary.ToList();
-
-            listTovaries.ItemsSource = allTovaries;
+            LoadProducts();
         }
         public DataOutput(users user)
         {
             InitializeComponent();
-            allTovaries = AppConnect.model01.tovary.ToList();
-
-            listTovaries.ItemsSource = allTovaries;
+            LoadProducts();
         }
-
-        private void AddButton_Click(object sender, RoutedEventArgs e)
+        private void LoadProducts()
         {
-
+            ProductList.ItemsSource = AppConnect.model01.tovary.ToList();
         }
-
-        private void DeleteButton_Click(object sender, RoutedEventArgs e)
+        private void LogOutButton_Click(object sender, RoutedEventArgs e)
         {
-            
+            CurrentSession.CurrentUser = null;
+            NavigationService.GoBack();
         }
-
     }
 }

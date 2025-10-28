@@ -5,103 +5,82 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:bimbimbim.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="DataOutput">
+      d:DesignHeight="800" d:DesignWidth="1200"
+      Title="Продукты">
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="150"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Orientation="Vertical" Grid.Row="0">
-            <StackPanel x:Name="TextSearch" Orientation="Horizontal" Margin="5 5 0 0">
-                <TextBlock Text="Поиск: " FontSize="18" FontFamily="Times New Roman"/>
-                <TextBox FontSize="18" FontFamily="Times New Roman" Width="300"/>
-            </StackPanel>
-            <StackPanel x:Name="ComboSort" Orientation="Horizontal" Margin="5 5 0 0">
-                <TextBlock Text="Сортировка: " FontSize="18" FontFamily="Times New Roman"/>
-                <ComboBox Width="300" FontSize="18" FontFamily="Times New Roman">
-                    <ComboBoxItem Content="Не сортировать"/>
-                    <ComboBoxItem Content="По возрастанию"/>
-                    <ComboBoxItem Content="По убыванию"/>
-                </ComboBox>
-            </StackPanel>
-            <StackPanel x:Name="ComboFilter" Orientation="Horizontal" Margin="5 5 0 0">
-                <TextBlock Text="Фильтрация: " FontSize="18" FontFamily="Times New Roman"/>
-                <ComboBox Width="300" FontSize="18" FontFamily="Times New Roman">
-                    <ComboBoxItem Content="Все поставщики"/>
-                </ComboBox>
-            </StackPanel>
-        </StackPanel>
+        <TextBlock x:Name="FullUserName" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="20 10"/>
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl x:Name="ProductList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="10" Tag="{Binding idTovar}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Width="80" Height="80" Margin="15 0">
+                                    <Image Source="{Binding CurrentPhoto}"/>
+                                </Border>
+
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock FontWeight="SemiBold">
+                                        <Run Text="{Binding categories.category}"/>
+                                        <Run Text=" | "/>
+                                        <Run Text="{Binding names.name}"/>
+                                    </TextBlock>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Описание: "/>
+                                        <TextBlock Text="{Binding description}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Поставщик: "/>
+                                        <TextBlock Text="{Binding suppliers.supplier}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Производитель: "/>
+                                        <TextBlock Text="{Binding manufacturers.manufacturer}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Цена: "/>
+                                        <TextBlock Text="{Binding price}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Единица измерения: "/>
+                                        <TextBlock Text="{Binding units.unit}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Количество на складе: "/>
+                                        <TextBlock Text="{Binding quantityWarehouse}"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                    <TextBlock Text="Действующая скидка" TextAlignment="Center"/>
+                                    <TextBlock TextAlignment="Center">
+                                        <Run Text="{Binding discount}"/>
+                                        <Run Text="%"/>
+                                    </TextBlock>
+                                </StackPanel>
+                                
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>    
+            </ItemsControl>
+        </ScrollViewer>
         
-        <ListView x:Name="listTovaries" Grid.Row="1">
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <WrapPanel>
-                        <Grid Background="{Binding BackgroundColor}">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="200"/>
-                                <ColumnDefinition Width="400"/>
-                                <ColumnDefinition Width="200"/>
-                            </Grid.ColumnDefinitions>
-                            <Border BorderBrush="Black" BorderThickness="1">
-                                <Image Grid.Column="0" Source="{Binding CurrentPhoto}"></Image>
-                            </Border>
-                            <StackPanel Grid.Column="1" Orientation="Vertical">
-                                <TextBlock FontSize="18" FontFamily="Times New Roman">
-                                    <Run Text="{Binding categories.category_name}"/>
-                                    <Run Text=" | "/>
-                                    <Run Text="{Binding naimenovanies.naimenovanie}"/>
-                                </TextBlock>
-                                <TextBlock FontSize="18" FontFamily="Times New Roman" TextWrapping="Wrap">
-                                    <Run Text="Описание товара: "/>
-                                    <Run Text="{Binding description}"/>
-                                </TextBlock>
-                                <TextBlock FontSize="18" FontFamily="Times New Roman">
-                                    <Run Text="Производитель: "/>
-                                    <Run Text="{Binding manufacturers.manufacturer_name}"/>
-                                </TextBlock>
-                                <TextBlock FontSize="18" FontFamily="Times New Roman">
-                                    <Run Text="Поставщик: "/>
-                                    <Run Text="{Binding supplier.supplier_name}"/>
-                                </TextBlock>
-                                <TextBlock FontSize="18" FontFamily="Times New Roman">
-                                    <Run Text="Цена: "/>
-                                    <Run Text="{Binding price}"/>
-                                </TextBlock>
-                                <TextBlock FontSize="18" FontFamily="Times New Roman">
-                                    <Run Text="Единица измерения: "/>
-                                    <Run Text="{Binding ed_izms.ed_izm_name}"/>
-                                </TextBlock>
-                                <TextBlock FontSize="18" FontFamily="Times New Roman">
-                                    <Run Text="Количество на складе: "/>
-                                    <Run Text="{Binding count_sklad}"/>
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2" Orientation="Vertical">
-                                <TextBlock FontSize="18" FontFamily="Times New Roman" TextWrapping="Wrap" >
-                                    <Run Text="Действующая скидка: "/>
-                                    <Run Text="{Binding discount}"/>
-                                    <Run Text="%"/>
-                                </TextBlock>
-                            </StackPanel>
-                        </Grid>
-                    </WrapPanel>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
+        <Button x:Name="LogOutButton" Content="Выйти" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="20 0" Click="LogOutButton_Click"/>
 
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <Button x:Name="AddButton" Content="Добавить товар" Click="AddButton_Click" Width="170" Height="30" Margin="5 5 5 5" Grid.Column="0" HorizontalAlignment="Left" FontSize="18" FontFamily="Times New Roman"/>
-            <Button x:Name="DeleteButton" Content="Удалить товар" Click="DeleteButton_Click" Width="170" Height="30" Margin="5 5 5 5" Grid.Column="1" HorizontalAlignment="Left" FontSize="18" FontFamily="Times New Roman"/>
-        </Grid>
     </Grid>
 </Page>
