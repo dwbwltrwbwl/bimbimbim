@@ -17,13 +17,13 @@ namespace bimbimbim.ApplicationData
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public statuses()
         {
-            this.zakazy = new HashSet<zakazy>();
+            this.orders = new HashSet<orders>();
         }
     
-        public int id_status { get; set; }
-        public string status_name { get; set; }
+        public int idStatus { get; set; }
+        public string status { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<zakazy> zakazy { get; set; }
+        public virtual ICollection<orders> orders { get; set; }
     }
 }

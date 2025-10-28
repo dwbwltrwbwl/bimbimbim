@@ -12,18 +12,21 @@ namespace bimbimbim.ApplicationData
     using System;
     using System.Collections.Generic;
     
-    public partial class naimenovanies
+    public partial class pickUpPoints
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public naimenovanies()
+        public pickUpPoints()
         {
-            this.tovary = new HashSet<tovary>();
+            this.orders = new HashSet<orders>();
         }
     
-        public int id_naimenovanie { get; set; }
-        public string naimenovanie { get; set; }
+        public int idPickUpPoint { get; set; }
+        public string indexPoint { get; set; }
+        public string city { get; set; }
+        public string street { get; set; }
+        public Nullable<int> house { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<tovary> tovary { get; set; }
+        public virtual ICollection<orders> orders { get; set; }
     }
 }

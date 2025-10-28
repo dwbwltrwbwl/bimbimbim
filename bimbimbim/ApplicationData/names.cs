@@ -12,16 +12,16 @@ namespace bimbimbim.ApplicationData
     using System;
     using System.Collections.Generic;
     
-    public partial class ed_izms
+    public partial class names
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public ed_izms()
+        public names()
         {
             this.tovary = new HashSet<tovary>();
         }
     
-        public int id_ed_izm { get; set; }
-        public string ed_izm_name { get; set; }
+        public int idNaimenovanie { get; set; }
+        public string name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<tovary> tovary { get; set; }

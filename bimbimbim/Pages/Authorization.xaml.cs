@@ -1,4 +1,5 @@
 ﻿using bimbimbim.ApplicationData;
+using bimbimbim.Statics;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,19 +38,22 @@ namespace bimbimbim.Pages
                 }
                 else
                 {
-                    AppConnect.CurrentUserId = userObj.id_user;
-                    switch (userObj.id_role)
+                    AppConnect.CurrentUserId = userObj.idUser;
+                    switch (userObj.idRole)
                     {
                         case 1:
                             MessageBox.Show("Здравствуйте, Администратор " + userObj.fio + "!", "Уведомление", MessageBoxButton.OK, MessageBoxImage.Information);
+                            CurrentSession.CurrentUser = userObj;
                             NavigationService.Navigate(new Pages.DataOutput());
                             break;
                         case 2:
                             MessageBox.Show("Здравствуйте, Менеджер " + userObj.fio + "!", "Уведомление", MessageBoxButton.OK, MessageBoxImage.Information);
+                            CurrentSession.CurrentUser = userObj;
                             NavigationService.Navigate(new Pages.DataOutput());
                             break;
                         case 3:
                             MessageBox.Show("Здравствуйте, Авторизированный клиент " + userObj.fio + "!", "Уведомление", MessageBoxButton.OK, MessageBoxImage.Information);
+                            CurrentSession.CurrentUser = userObj;
                             NavigationService.Navigate(new Pages.DataOutput());
                             break;
                     }

@@ -13,10 +13,10 @@ namespace bimbimbim.ApplicationData
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class bimbimbimEntities1 : DbContext
+    public partial class demkaEntities : DbContext
     {
-        public bimbimbimEntities1()
-            : base("name=bimbimbimEntities1")
+        public demkaEntities()
+            : base("name=demkaEntities")
         {
         }
     
@@ -26,16 +26,16 @@ namespace bimbimbim.ApplicationData
         }
     
         public virtual DbSet<categories> categories { get; set; }
-        public virtual DbSet<ed_izms> ed_izms { get; set; }
         public virtual DbSet<manufacturers> manufacturers { get; set; }
-        public virtual DbSet<naimenovanies> naimenovanies { get; set; }
-        public virtual DbSet<punkty_vydachy> punkty_vydachy { get; set; }
+        public virtual DbSet<names> names { get; set; }
+        public virtual DbSet<orders> orders { get; set; }
+        public virtual DbSet<pickUpPoints> pickUpPoints { get; set; }
         public virtual DbSet<roles> roles { get; set; }
         public virtual DbSet<statuses> statuses { get; set; }
         public virtual DbSet<suppliers> suppliers { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<tovary> tovary { get; set; }
+        public virtual DbSet<units> units { get; set; }
         public virtual DbSet<users> users { get; set; }
-        public virtual DbSet<zakazy> zakazy { get; set; }
     }
 }

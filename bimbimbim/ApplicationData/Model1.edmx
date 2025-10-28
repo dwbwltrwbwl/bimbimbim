@@ -4,62 +4,73 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="Хранилище bimbimbimModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище demkaModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="categories">
           <Key>
-            <PropertyRef Name="id_category" />
+            <PropertyRef Name="idCategory" />
           </Key>
-          <Property Name="id_category" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="category_name" Type="nvarchar" MaxLength="50" />
-        </EntityType>
-        <EntityType Name="ed_izms">
-          <Key>
-            <PropertyRef Name="id_ed_izm" />
-          </Key>
-          <Property Name="id_ed_izm" Type="int" Nullable="false" />
-          <Property Name="ed_izm_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="idCategory" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="category" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="manufacturers">
           <Key>
-            <PropertyRef Name="id_manufacturer" />
+            <PropertyRef Name="idManufacturer" />
           </Key>
-          <Property Name="id_manufacturer" Type="int" Nullable="false" />
-          <Property Name="manufacturer_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="idManufacturer" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="manufacturer" Type="nvarchar" MaxLength="50" />
         </EntityType>
-        <EntityType Name="naimenovanies">
+        <EntityType Name="names">
           <Key>
-            <PropertyRef Name="id_naimenovanie" />
+            <PropertyRef Name="idNaimenovanie" />
           </Key>
-          <Property Name="id_naimenovanie" Type="int" Nullable="false" />
-          <Property Name="naimenovanie" Type="nvarchar" MaxLength="50" />
+          <Property Name="idNaimenovanie" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
         </EntityType>
-        <EntityType Name="punkty_vydachy">
+        <EntityType Name="orders">
           <Key>
-            <PropertyRef Name="id_punkt" />
+            <PropertyRef Name="idOrder" />
           </Key>
-          <Property Name="id_punkt" Type="int" Nullable="false" />
-          <Property Name="address" Type="nvarchar" MaxLength="255" />
+          <Property Name="idOrder" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="numberOrder" Type="int" />
+          <Property Name="idTovar" Type="int" />
+          <Property Name="quantity" Type="int" />
+          <Property Name="dateOrder" Type="date" />
+          <Property Name="dateDelivery" Type="date" />
+          <Property Name="idPickUpPoint" Type="int" />
+          <Property Name="idUser" Type="int" />
+          <Property Name="code" Type="int" />
+          <Property Name="idStatus" Type="int" />
+        </EntityType>
+        <EntityType Name="pickUpPoints">
+          <Key>
+            <PropertyRef Name="idPickUpPoint" />
+          </Key>
+          <Property Name="idPickUpPoint" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="indexPoint" Type="nvarchar" MaxLength="50" />
+          <Property Name="city" Type="nvarchar" MaxLength="50" />
+          <Property Name="street" Type="nvarchar" MaxLength="50" />
+          <Property Name="house" Type="int" />
         </EntityType>
         <EntityType Name="roles">
           <Key>
-            <PropertyRef Name="id_role" />
+            <PropertyRef Name="idRole" />
           </Key>
-          <Property Name="id_role" Type="int" Nullable="false" />
-          <Property Name="role_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="idRole" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="roleName" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="statuses">
           <Key>
-            <PropertyRef Name="id_status" />
+            <PropertyRef Name="idStatus" />
           </Key>
-          <Property Name="id_status" Type="int" Nullable="false" />
-          <Property Name="status_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="idStatus" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="status" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="suppliers">
           <Key>
-            <PropertyRef Name="id_supplier" />
+            <PropertyRef Name="idSupplier" />
           </Key>
-          <Property Name="id_supplier" Type="int" Nullable="false" />
-          <Property Name="supplier_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="idSupplier" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="supplier" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
@@ -73,66 +84,95 @@
         </EntityType>
         <EntityType Name="tovary">
           <Key>
-            <PropertyRef Name="id_tovar" />
+            <PropertyRef Name="idTovar" />
           </Key>
-          <Property Name="id_tovar" Type="int" Nullable="false" />
+          <Property Name="idTovar" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="articul" Type="nvarchar" MaxLength="50" />
-          <Property Name="id_naimenovanie" Type="int" />
-          <Property Name="id_ed_izm" Type="int" />
+          <Property Name="idNaimenovanie" Type="int" />
+          <Property Name="idUnit" Type="int" />
           <Property Name="price" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="id_supplier" Type="int" />
-          <Property Name="id_manufacturer" Type="int" />
-          <Property Name="id_category" Type="int" />
-          <Property Name="discount" Type="decimal" Precision="10" Scale="2" />
-          <Property Name="count_sklad" Type="int" />
-          <Property Name="description" Type="nvarchar" MaxLength="200" />
+          <Property Name="idSupplier" Type="int" />
+          <Property Name="idManufacturer" Type="int" />
+          <Property Name="idCategory" Type="int" />
+          <Property Name="discount" Type="float" />
+          <Property Name="quantityWarehouse" Type="int" />
+          <Property Name="description" Type="nvarchar" MaxLength="155" />
           <Property Name="image" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="units">
+          <Key>
+            <PropertyRef Name="idUnit" />
+          </Key>
+          <Property Name="idUnit" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="unit" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="users">
           <Key>
-            <PropertyRef Name="id_user" />
+            <PropertyRef Name="idUser" />
           </Key>
-          <Property Name="id_user" Type="int" Nullable="false" />
-          <Property Name="id_role" Type="int" />
-          <Property Name="fio" Type="nvarchar" MaxLength="200" />
+          <Property Name="idUser" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="idRole" Type="int" Nullable="false" />
+          <Property Name="fio" Type="nvarchar" MaxLength="155" />
           <Property Name="login" Type="nvarchar" MaxLength="50" />
           <Property Name="password" Type="nvarchar" MaxLength="50" />
         </EntityType>
-        <EntityType Name="zakazy">
-          <Key>
-            <PropertyRef Name="id_zakaz" />
-          </Key>
-          <Property Name="id_zakaz" Type="int" Nullable="false" />
-          <Property Name="articul" Type="nvarchar" MaxLength="50" />
-          <Property Name="date_zakaz" Type="date" />
-          <Property Name="date_dostavka" Type="date" />
-          <Property Name="id_punkt" Type="int" />
-          <Property Name="id_user" Type="int" />
-          <Property Name="kod_poluch" Type="int" />
-          <Property Name="id_status" Type="int" />
-          <Property Name="id_tovar" Type="int" />
-        </EntityType>
+        <Association Name="FK_orders_pickUpPoints">
+          <End Role="pickUpPoints" Type="Self.pickUpPoints" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pickUpPoints">
+              <PropertyRef Name="idPickUpPoint" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="idPickUpPoint" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_statuses">
+          <End Role="statuses" Type="Self.statuses" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="statuses">
+              <PropertyRef Name="idStatus" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="idStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_tovary">
+          <End Role="tovary" Type="Self.tovary" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tovary">
+              <PropertyRef Name="idTovar" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="idTovar" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_users">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="idUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_tovary_categories">
           <End Role="categories" Type="Self.categories" Multiplicity="0..1" />
           <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="categories">
-              <PropertyRef Name="id_category" />
+              <PropertyRef Name="idCategory" />
             </Principal>
             <Dependent Role="tovary">
-              <PropertyRef Name="id_category" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_tovary_ed_izms">
-          <End Role="ed_izms" Type="Self.ed_izms" Multiplicity="0..1" />
-          <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ed_izms">
-              <PropertyRef Name="id_ed_izm" />
-            </Principal>
-            <Dependent Role="tovary">
-              <PropertyRef Name="id_ed_izm" />
+              <PropertyRef Name="idCategory" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -141,22 +181,22 @@
           <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="manufacturers">
-              <PropertyRef Name="id_manufacturer" />
+              <PropertyRef Name="idManufacturer" />
             </Principal>
             <Dependent Role="tovary">
-              <PropertyRef Name="id_manufacturer" />
+              <PropertyRef Name="idManufacturer" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_tovary_naimenovanies">
-          <End Role="naimenovanies" Type="Self.naimenovanies" Multiplicity="0..1" />
+        <Association Name="FK_tovary_names">
+          <End Role="names" Type="Self.names" Multiplicity="0..1" />
           <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="naimenovanies">
-              <PropertyRef Name="id_naimenovanie" />
+            <Principal Role="names">
+              <PropertyRef Name="idNaimenovanie" />
             </Principal>
             <Dependent Role="tovary">
-              <PropertyRef Name="id_naimenovanie" />
+              <PropertyRef Name="idNaimenovanie" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -165,144 +205,172 @@
           <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="suppliers">
-              <PropertyRef Name="id_supplier" />
+              <PropertyRef Name="idSupplier" />
             </Principal>
             <Dependent Role="tovary">
-              <PropertyRef Name="id_supplier" />
+              <PropertyRef Name="idSupplier" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_zakazy_punkty_vydachy">
-          <End Role="punkty_vydachy" Type="Self.punkty_vydachy" Multiplicity="0..1" />
-          <End Role="zakazy" Type="Self.zakazy" Multiplicity="*" />
+        <Association Name="FK_tovary_units">
+          <End Role="units" Type="Self.units" Multiplicity="0..1" />
+          <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="punkty_vydachy">
-              <PropertyRef Name="id_punkt" />
+            <Principal Role="units">
+              <PropertyRef Name="idUnit" />
             </Principal>
-            <Dependent Role="zakazy">
-              <PropertyRef Name="id_punkt" />
+            <Dependent Role="tovary">
+              <PropertyRef Name="idUnit" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_zakazy_statuses">
-          <End Role="statuses" Type="Self.statuses" Multiplicity="0..1" />
-          <End Role="zakazy" Type="Self.zakazy" Multiplicity="*" />
+        <Association Name="FK_users_roles">
+          <End Role="roles" Type="Self.roles" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="statuses">
-              <PropertyRef Name="id_status" />
+            <Principal Role="roles">
+              <PropertyRef Name="idRole" />
             </Principal>
-            <Dependent Role="zakazy">
-              <PropertyRef Name="id_status" />
+            <Dependent Role="users">
+              <PropertyRef Name="idRole" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="Хранилище bimbimbimModelContainer">
+        <EntityContainer Name="Хранилище demkaModelContainer">
           <EntitySet Name="categories" EntityType="Self.categories" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="ed_izms" EntityType="Self.ed_izms" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="manufacturers" EntityType="Self.manufacturers" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="naimenovanies" EntityType="Self.naimenovanies" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="punkty_vydachy" EntityType="Self.punkty_vydachy" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="names" EntityType="Self.names" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="orders" EntityType="Self.orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pickUpPoints" EntityType="Self.pickUpPoints" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="roles" EntityType="Self.roles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="statuses" EntityType="Self.statuses" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="suppliers" EntityType="Self.suppliers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="tovary" EntityType="Self.tovary" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="units" EntityType="Self.units" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="zakazy" EntityType="Self.zakazy" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_orders_pickUpPoints" Association="Self.FK_orders_pickUpPoints">
+            <End Role="pickUpPoints" EntitySet="pickUpPoints" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_statuses" Association="Self.FK_orders_statuses">
+            <End Role="statuses" EntitySet="statuses" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_tovary" Association="Self.FK_orders_tovary">
+            <End Role="tovary" EntitySet="tovary" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_users" Association="Self.FK_orders_users">
+            <End Role="users" EntitySet="users" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
           <AssociationSet Name="FK_tovary_categories" Association="Self.FK_tovary_categories">
             <End Role="categories" EntitySet="categories" />
-            <End Role="tovary" EntitySet="tovary" />
-          </AssociationSet>
-          <AssociationSet Name="FK_tovary_ed_izms" Association="Self.FK_tovary_ed_izms">
-            <End Role="ed_izms" EntitySet="ed_izms" />
             <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
           <AssociationSet Name="FK_tovary_manufacturers" Association="Self.FK_tovary_manufacturers">
             <End Role="manufacturers" EntitySet="manufacturers" />
             <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
-          <AssociationSet Name="FK_tovary_naimenovanies" Association="Self.FK_tovary_naimenovanies">
-            <End Role="naimenovanies" EntitySet="naimenovanies" />
+          <AssociationSet Name="FK_tovary_names" Association="Self.FK_tovary_names">
+            <End Role="names" EntitySet="names" />
             <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
           <AssociationSet Name="FK_tovary_suppliers" Association="Self.FK_tovary_suppliers">
             <End Role="suppliers" EntitySet="suppliers" />
             <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
-          <AssociationSet Name="FK_zakazy_punkty_vydachy" Association="Self.FK_zakazy_punkty_vydachy">
-            <End Role="punkty_vydachy" EntitySet="punkty_vydachy" />
-            <End Role="zakazy" EntitySet="zakazy" />
+          <AssociationSet Name="FK_tovary_units" Association="Self.FK_tovary_units">
+            <End Role="units" EntitySet="units" />
+            <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
-          <AssociationSet Name="FK_zakazy_statuses" Association="Self.FK_zakazy_statuses">
-            <End Role="statuses" EntitySet="statuses" />
-            <End Role="zakazy" EntitySet="zakazy" />
+          <AssociationSet Name="FK_users_roles" Association="Self.FK_users_roles">
+            <End Role="roles" EntitySet="roles" />
+            <End Role="users" EntitySet="users" />
           </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="bimbimbimModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="demkaModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="categories">
           <Key>
-            <PropertyRef Name="id_category" />
+            <PropertyRef Name="idCategory" />
           </Key>
-          <Property Name="id_category" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="category_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="idCategory" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="category" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="tovary" Relationship="Self.FK_tovary_categories" FromRole="categories" ToRole="tovary" />
-        </EntityType>
-        <EntityType Name="ed_izms">
-          <Key>
-            <PropertyRef Name="id_ed_izm" />
-          </Key>
-          <Property Name="id_ed_izm" Type="Int32" Nullable="false" />
-          <Property Name="ed_izm_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="tovary" Relationship="Self.FK_tovary_ed_izms" FromRole="ed_izms" ToRole="tovary" />
         </EntityType>
         <EntityType Name="manufacturers">
           <Key>
-            <PropertyRef Name="id_manufacturer" />
+            <PropertyRef Name="idManufacturer" />
           </Key>
-          <Property Name="id_manufacturer" Type="Int32" Nullable="false" />
-          <Property Name="manufacturer_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="idManufacturer" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="manufacturer" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="tovary" Relationship="Self.FK_tovary_manufacturers" FromRole="manufacturers" ToRole="tovary" />
         </EntityType>
-        <EntityType Name="naimenovanies">
+        <EntityType Name="names">
           <Key>
-            <PropertyRef Name="id_naimenovanie" />
+            <PropertyRef Name="idNaimenovanie" />
           </Key>
-          <Property Name="id_naimenovanie" Type="Int32" Nullable="false" />
-          <Property Name="naimenovanie" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="tovary" Relationship="Self.FK_tovary_naimenovanies" FromRole="naimenovanies" ToRole="tovary" />
+          <Property Name="idNaimenovanie" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tovary" Relationship="Self.FK_tovary_names" FromRole="names" ToRole="tovary" />
         </EntityType>
-        <EntityType Name="punkty_vydachy">
+        <EntityType Name="orders">
           <Key>
-            <PropertyRef Name="id_punkt" />
+            <PropertyRef Name="idOrder" />
           </Key>
-          <Property Name="id_punkt" Type="Int32" Nullable="false" />
-          <Property Name="address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="zakazy" Relationship="bimbimbimModel.FK_zakazy_punkty_vydachy" FromRole="punkty_vydachy" ToRole="zakazy" />
+          <Property Name="idOrder" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="numberOrder" Type="Int32" />
+          <Property Name="idTovar" Type="Int32" />
+          <Property Name="quantity" Type="Int32" />
+          <Property Name="dateOrder" Type="DateTime" Precision="0" />
+          <Property Name="dateDelivery" Type="DateTime" Precision="0" />
+          <Property Name="idPickUpPoint" Type="Int32" />
+          <Property Name="idUser" Type="Int32" />
+          <Property Name="code" Type="Int32" />
+          <Property Name="idStatus" Type="Int32" />
+          <NavigationProperty Name="pickUpPoints" Relationship="Self.FK_orders_pickUpPoints" FromRole="orders" ToRole="pickUpPoints" />
+          <NavigationProperty Name="statuses" Relationship="Self.FK_orders_statuses" FromRole="orders" ToRole="statuses" />
+          <NavigationProperty Name="tovary" Relationship="Self.FK_orders_tovary" FromRole="orders" ToRole="tovary" />
+          <NavigationProperty Name="users" Relationship="Self.FK_orders_users" FromRole="orders" ToRole="users" />
+        </EntityType>
+        <EntityType Name="pickUpPoints">
+          <Key>
+            <PropertyRef Name="idPickUpPoint" />
+          </Key>
+          <Property Name="idPickUpPoint" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="indexPoint" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="city" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="street" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="house" Type="Int32" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_orders_pickUpPoints" FromRole="pickUpPoints" ToRole="orders" />
         </EntityType>
         <EntityType Name="roles">
           <Key>
-            <PropertyRef Name="id_role" />
+            <PropertyRef Name="idRole" />
           </Key>
-          <Property Name="id_role" Type="Int32" Nullable="false" />
-          <Property Name="role_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="idRole" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="roleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="users" Relationship="Self.FK_users_roles" FromRole="roles" ToRole="users" />
         </EntityType>
         <EntityType Name="statuses">
           <Key>
-            <PropertyRef Name="id_status" />
+            <PropertyRef Name="idStatus" />
           </Key>
-          <Property Name="id_status" Type="Int32" Nullable="false" />
-          <Property Name="status_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="zakazy" Relationship="bimbimbimModel.FK_zakazy_statuses" FromRole="statuses" ToRole="zakazy" />
+          <Property Name="idStatus" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_orders_statuses" FromRole="statuses" ToRole="orders" />
         </EntityType>
         <EntityType Name="suppliers">
           <Key>
-            <PropertyRef Name="id_supplier" />
+            <PropertyRef Name="idSupplier" />
           </Key>
-          <Property Name="id_supplier" Type="Int32" Nullable="false" />
-          <Property Name="supplier_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="idSupplier" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="supplier" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="tovary" Relationship="Self.FK_tovary_suppliers" FromRole="suppliers" ToRole="tovary" />
         </EntityType>
         <EntityType Name="sysdiagrams">
@@ -317,73 +385,56 @@
         </EntityType>
         <EntityType Name="tovary">
           <Key>
-            <PropertyRef Name="id_tovar" />
+            <PropertyRef Name="idTovar" />
           </Key>
-          <Property Name="id_tovar" Type="Int32" Nullable="false" />
+          <Property Name="idTovar" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="articul" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="id_naimenovanie" Type="Int32" />
-          <Property Name="id_ed_izm" Type="Int32" />
+          <Property Name="idNaimenovanie" Type="Int32" />
+          <Property Name="idUnit" Type="Int32" />
           <Property Name="price" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="id_supplier" Type="Int32" />
-          <Property Name="id_manufacturer" Type="Int32" />
-          <Property Name="id_category" Type="Int32" />
-          <Property Name="discount" Type="Decimal" Precision="10" Scale="2" />
-          <Property Name="count_sklad" Type="Int32" />
-          <Property Name="description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="idSupplier" Type="Int32" />
+          <Property Name="idManufacturer" Type="Int32" />
+          <Property Name="idCategory" Type="Int32" />
+          <Property Name="discount" Type="Double" />
+          <Property Name="quantityWarehouse" Type="Int32" />
+          <Property Name="description" Type="String" MaxLength="155" FixedLength="false" Unicode="true" />
           <Property Name="image" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="categories" Relationship="Self.FK_tovary_categories" FromRole="tovary" ToRole="categories" />
-          <NavigationProperty Name="ed_izms" Relationship="Self.FK_tovary_ed_izms" FromRole="tovary" ToRole="ed_izms" />
           <NavigationProperty Name="manufacturers" Relationship="Self.FK_tovary_manufacturers" FromRole="tovary" ToRole="manufacturers" />
-          <NavigationProperty Name="naimenovanies" Relationship="Self.FK_tovary_naimenovanies" FromRole="tovary" ToRole="naimenovanies" />
+          <NavigationProperty Name="names" Relationship="Self.FK_tovary_names" FromRole="tovary" ToRole="names" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_orders_tovary" FromRole="tovary" ToRole="orders" />
           <NavigationProperty Name="suppliers" Relationship="Self.FK_tovary_suppliers" FromRole="tovary" ToRole="suppliers" />
+          <NavigationProperty Name="units" Relationship="Self.FK_tovary_units" FromRole="tovary" ToRole="units" />
+        </EntityType>
+        <EntityType Name="units">
+          <Key>
+            <PropertyRef Name="idUnit" />
+          </Key>
+          <Property Name="idUnit" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="unit" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tovary" Relationship="Self.FK_tovary_units" FromRole="units" ToRole="tovary" />
         </EntityType>
         <EntityType Name="users">
           <Key>
-            <PropertyRef Name="id_user" />
+            <PropertyRef Name="idUser" />
           </Key>
-          <Property Name="id_user" Type="Int32" Nullable="false" />
-          <Property Name="id_role" Type="Int32" />
-          <Property Name="fio" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="idUser" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="idRole" Type="Int32" Nullable="false" />
+          <Property Name="fio" Type="String" MaxLength="155" FixedLength="false" Unicode="true" />
           <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="zakazy">
-          <Key>
-            <PropertyRef Name="id_zakaz" />
-          </Key>
-          <Property Name="id_zakaz" Type="Int32" Nullable="false" />
-          <Property Name="articul" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="date_zakaz" Type="DateTime" Precision="0" />
-          <Property Name="date_dostavka" Type="DateTime" Precision="0" />
-          <Property Name="id_punkt" Type="Int32" />
-          <Property Name="id_user" Type="Int32" />
-          <Property Name="kod_poluch" Type="Int32" />
-          <Property Name="id_status" Type="Int32" />
-          <Property Name="id_tovar" Type="Int32" />
-          <NavigationProperty Name="punkty_vydachy" Relationship="bimbimbimModel.FK_zakazy_punkty_vydachy" FromRole="zakazy" ToRole="punkty_vydachy" />
-          <NavigationProperty Name="statuses" Relationship="bimbimbimModel.FK_zakazy_statuses" FromRole="zakazy" ToRole="statuses" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_orders_users" FromRole="users" ToRole="orders" />
+          <NavigationProperty Name="roles" Relationship="Self.FK_users_roles" FromRole="users" ToRole="roles" />
         </EntityType>
         <Association Name="FK_tovary_categories">
           <End Role="categories" Type="Self.categories" Multiplicity="0..1" />
           <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="categories">
-              <PropertyRef Name="id_category" />
+              <PropertyRef Name="idCategory" />
             </Principal>
             <Dependent Role="tovary">
-              <PropertyRef Name="id_category" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_tovary_ed_izms">
-          <End Role="ed_izms" Type="Self.ed_izms" Multiplicity="0..1" />
-          <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ed_izms">
-              <PropertyRef Name="id_ed_izm" />
-            </Principal>
-            <Dependent Role="tovary">
-              <PropertyRef Name="id_ed_izm" />
+              <PropertyRef Name="idCategory" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -392,22 +443,82 @@
           <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="manufacturers">
-              <PropertyRef Name="id_manufacturer" />
+              <PropertyRef Name="idManufacturer" />
             </Principal>
             <Dependent Role="tovary">
-              <PropertyRef Name="id_manufacturer" />
+              <PropertyRef Name="idManufacturer" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_tovary_naimenovanies">
-          <End Role="naimenovanies" Type="Self.naimenovanies" Multiplicity="0..1" />
+        <Association Name="FK_tovary_names">
+          <End Role="names" Type="Self.names" Multiplicity="0..1" />
           <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="naimenovanies">
-              <PropertyRef Name="id_naimenovanie" />
+            <Principal Role="names">
+              <PropertyRef Name="idNaimenovanie" />
             </Principal>
             <Dependent Role="tovary">
-              <PropertyRef Name="id_naimenovanie" />
+              <PropertyRef Name="idNaimenovanie" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_pickUpPoints">
+          <End Role="pickUpPoints" Type="Self.pickUpPoints" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="pickUpPoints">
+              <PropertyRef Name="idPickUpPoint" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="idPickUpPoint" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_statuses">
+          <End Role="statuses" Type="Self.statuses" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="statuses">
+              <PropertyRef Name="idStatus" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="idStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_tovary">
+          <End Role="tovary" Type="Self.tovary" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tovary">
+              <PropertyRef Name="idTovar" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="idTovar" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_orders_users">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="idUser" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="idUser" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_users_roles">
+          <End Role="roles" Type="Self.roles" Multiplicity="1" />
+          <End Role="users" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="roles">
+              <PropertyRef Name="idRole" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="idRole" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -416,151 +527,162 @@
           <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="suppliers">
-              <PropertyRef Name="id_supplier" />
+              <PropertyRef Name="idSupplier" />
             </Principal>
             <Dependent Role="tovary">
-              <PropertyRef Name="id_supplier" />
+              <PropertyRef Name="idSupplier" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="bimbimbimEntities1" annotation:LazyLoadingEnabled="true">
+        <Association Name="FK_tovary_units">
+          <End Role="units" Type="Self.units" Multiplicity="0..1" />
+          <End Role="tovary" Type="Self.tovary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="units">
+              <PropertyRef Name="idUnit" />
+            </Principal>
+            <Dependent Role="tovary">
+              <PropertyRef Name="idUnit" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="demkaEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="categories" EntityType="Self.categories" />
-          <EntitySet Name="ed_izms" EntityType="Self.ed_izms" />
           <EntitySet Name="manufacturers" EntityType="Self.manufacturers" />
-          <EntitySet Name="naimenovanies" EntityType="Self.naimenovanies" />
-          <EntitySet Name="punkty_vydachy" EntityType="Self.punkty_vydachy" />
+          <EntitySet Name="names" EntityType="Self.names" />
+          <EntitySet Name="orders" EntityType="Self.orders" />
+          <EntitySet Name="pickUpPoints" EntityType="Self.pickUpPoints" />
           <EntitySet Name="roles" EntityType="Self.roles" />
           <EntitySet Name="statuses" EntityType="Self.statuses" />
           <EntitySet Name="suppliers" EntityType="Self.suppliers" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
           <EntitySet Name="tovary" EntityType="Self.tovary" />
+          <EntitySet Name="units" EntityType="Self.units" />
           <EntitySet Name="users" EntityType="Self.users" />
-          <EntitySet Name="zakazy" EntityType="Self.zakazy" />
           <AssociationSet Name="FK_tovary_categories" Association="Self.FK_tovary_categories">
             <End Role="categories" EntitySet="categories" />
-            <End Role="tovary" EntitySet="tovary" />
-          </AssociationSet>
-          <AssociationSet Name="FK_tovary_ed_izms" Association="Self.FK_tovary_ed_izms">
-            <End Role="ed_izms" EntitySet="ed_izms" />
             <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
           <AssociationSet Name="FK_tovary_manufacturers" Association="Self.FK_tovary_manufacturers">
             <End Role="manufacturers" EntitySet="manufacturers" />
             <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
-          <AssociationSet Name="FK_tovary_naimenovanies" Association="Self.FK_tovary_naimenovanies">
-            <End Role="naimenovanies" EntitySet="naimenovanies" />
+          <AssociationSet Name="FK_tovary_names" Association="Self.FK_tovary_names">
+            <End Role="names" EntitySet="names" />
             <End Role="tovary" EntitySet="tovary" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_pickUpPoints" Association="Self.FK_orders_pickUpPoints">
+            <End Role="pickUpPoints" EntitySet="pickUpPoints" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_statuses" Association="Self.FK_orders_statuses">
+            <End Role="statuses" EntitySet="statuses" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_tovary" Association="Self.FK_orders_tovary">
+            <End Role="tovary" EntitySet="tovary" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_orders_users" Association="Self.FK_orders_users">
+            <End Role="users" EntitySet="users" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_users_roles" Association="Self.FK_users_roles">
+            <End Role="roles" EntitySet="roles" />
+            <End Role="users" EntitySet="users" />
           </AssociationSet>
           <AssociationSet Name="FK_tovary_suppliers" Association="Self.FK_tovary_suppliers">
             <End Role="suppliers" EntitySet="suppliers" />
             <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
-          <AssociationSet Name="FK_zakazy_punkty_vydachy" Association="bimbimbimModel.FK_zakazy_punkty_vydachy">
-            <End Role="punkty_vydachy" EntitySet="punkty_vydachy" />
-            <End Role="zakazy" EntitySet="zakazy" />
-          </AssociationSet>
-          <AssociationSet Name="FK_zakazy_statuses" Association="bimbimbimModel.FK_zakazy_statuses">
-            <End Role="statuses" EntitySet="statuses" />
-            <End Role="zakazy" EntitySet="zakazy" />
+          <AssociationSet Name="FK_tovary_units" Association="Self.FK_tovary_units">
+            <End Role="units" EntitySet="units" />
+            <End Role="tovary" EntitySet="tovary" />
           </AssociationSet>
         </EntityContainer>
-        <Association Name="FK_zakazy_punkty_vydachy">
-          <End Type="bimbimbimModel.punkty_vydachy" Role="punkty_vydachy" Multiplicity="0..1" />
-          <End Type="bimbimbimModel.zakazy" Role="zakazy" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="punkty_vydachy">
-              <PropertyRef Name="id_punkt" />
-            </Principal>
-            <Dependent Role="zakazy">
-              <PropertyRef Name="id_punkt" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_zakazy_statuses">
-          <End Type="bimbimbimModel.statuses" Role="statuses" Multiplicity="0..1" />
-          <End Type="bimbimbimModel.zakazy" Role="zakazy" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="statuses">
-              <PropertyRef Name="id_status" />
-            </Principal>
-            <Dependent Role="zakazy">
-              <PropertyRef Name="id_status" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище bimbimbimModelContainer" CdmEntityContainer="bimbimbimEntities1">
+        <EntityContainerMapping StorageEntityContainer="Хранилище demkaModelContainer" CdmEntityContainer="demkaEntities">
           <EntitySetMapping Name="categories">
-            <EntityTypeMapping TypeName="bimbimbimModel.categories">
+            <EntityTypeMapping TypeName="demkaModel.categories">
               <MappingFragment StoreEntitySet="categories">
-                <ScalarProperty Name="id_category" ColumnName="id_category" />
-                <ScalarProperty Name="category_name" ColumnName="category_name" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ed_izms">
-            <EntityTypeMapping TypeName="bimbimbimModel.ed_izms">
-              <MappingFragment StoreEntitySet="ed_izms">
-                <ScalarProperty Name="id_ed_izm" ColumnName="id_ed_izm" />
-                <ScalarProperty Name="ed_izm_name" ColumnName="ed_izm_name" />
+                <ScalarProperty Name="idCategory" ColumnName="idCategory" />
+                <ScalarProperty Name="category" ColumnName="category" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="manufacturers">
-            <EntityTypeMapping TypeName="bimbimbimModel.manufacturers">
+            <EntityTypeMapping TypeName="demkaModel.manufacturers">
               <MappingFragment StoreEntitySet="manufacturers">
-                <ScalarProperty Name="id_manufacturer" ColumnName="id_manufacturer" />
-                <ScalarProperty Name="manufacturer_name" ColumnName="manufacturer_name" />
+                <ScalarProperty Name="idManufacturer" ColumnName="idManufacturer" />
+                <ScalarProperty Name="manufacturer" ColumnName="manufacturer" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="naimenovanies">
-            <EntityTypeMapping TypeName="bimbimbimModel.naimenovanies">
-              <MappingFragment StoreEntitySet="naimenovanies">
-                <ScalarProperty Name="id_naimenovanie" ColumnName="id_naimenovanie" />
-                <ScalarProperty Name="naimenovanie" ColumnName="naimenovanie" />
+          <EntitySetMapping Name="names">
+            <EntityTypeMapping TypeName="demkaModel.names">
+              <MappingFragment StoreEntitySet="names">
+                <ScalarProperty Name="idNaimenovanie" ColumnName="idNaimenovanie" />
+                <ScalarProperty Name="name" ColumnName="name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="punkty_vydachy">
-            <EntityTypeMapping TypeName="bimbimbimModel.punkty_vydachy">
-              <MappingFragment StoreEntitySet="punkty_vydachy">
-                <ScalarProperty Name="id_punkt" ColumnName="id_punkt" />
-                <ScalarProperty Name="address" ColumnName="address" />
+          <EntitySetMapping Name="orders">
+            <EntityTypeMapping TypeName="demkaModel.orders">
+              <MappingFragment StoreEntitySet="orders">
+                <ScalarProperty Name="idOrder" ColumnName="idOrder" />
+                <ScalarProperty Name="numberOrder" ColumnName="numberOrder" />
+                <ScalarProperty Name="idTovar" ColumnName="idTovar" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="dateOrder" ColumnName="dateOrder" />
+                <ScalarProperty Name="dateDelivery" ColumnName="dateDelivery" />
+                <ScalarProperty Name="idPickUpPoint" ColumnName="idPickUpPoint" />
+                <ScalarProperty Name="idUser" ColumnName="idUser" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="idStatus" ColumnName="idStatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pickUpPoints">
+            <EntityTypeMapping TypeName="demkaModel.pickUpPoints">
+              <MappingFragment StoreEntitySet="pickUpPoints">
+                <ScalarProperty Name="idPickUpPoint" ColumnName="idPickUpPoint" />
+                <ScalarProperty Name="indexPoint" ColumnName="indexPoint" />
+                <ScalarProperty Name="city" ColumnName="city" />
+                <ScalarProperty Name="street" ColumnName="street" />
+                <ScalarProperty Name="house" ColumnName="house" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="roles">
-            <EntityTypeMapping TypeName="bimbimbimModel.roles">
+            <EntityTypeMapping TypeName="demkaModel.roles">
               <MappingFragment StoreEntitySet="roles">
-                <ScalarProperty Name="id_role" ColumnName="id_role" />
-                <ScalarProperty Name="role_name" ColumnName="role_name" />
+                <ScalarProperty Name="idRole" ColumnName="idRole" />
+                <ScalarProperty Name="roleName" ColumnName="roleName" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="statuses">
-            <EntityTypeMapping TypeName="bimbimbimModel.statuses">
+            <EntityTypeMapping TypeName="demkaModel.statuses">
               <MappingFragment StoreEntitySet="statuses">
-                <ScalarProperty Name="id_status" ColumnName="id_status" />
-                <ScalarProperty Name="status_name" ColumnName="status_name" />
+                <ScalarProperty Name="idStatus" ColumnName="idStatus" />
+                <ScalarProperty Name="status" ColumnName="status" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="suppliers">
-            <EntityTypeMapping TypeName="bimbimbimModel.suppliers">
+            <EntityTypeMapping TypeName="demkaModel.suppliers">
               <MappingFragment StoreEntitySet="suppliers">
-                <ScalarProperty Name="id_supplier" ColumnName="id_supplier" />
-                <ScalarProperty Name="supplier_name" ColumnName="supplier_name" />
+                <ScalarProperty Name="idSupplier" ColumnName="idSupplier" />
+                <ScalarProperty Name="supplier" ColumnName="supplier" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="sysdiagrams">
-            <EntityTypeMapping TypeName="bimbimbimModel.sysdiagrams">
+            <EntityTypeMapping TypeName="demkaModel.sysdiagrams">
               <MappingFragment StoreEntitySet="sysdiagrams">
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="principal_id" ColumnName="principal_id" />
@@ -571,46 +693,39 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="tovary">
-            <EntityTypeMapping TypeName="bimbimbimModel.tovary">
+            <EntityTypeMapping TypeName="demkaModel.tovary">
               <MappingFragment StoreEntitySet="tovary">
-                <ScalarProperty Name="id_tovar" ColumnName="id_tovar" />
+                <ScalarProperty Name="idTovar" ColumnName="idTovar" />
                 <ScalarProperty Name="articul" ColumnName="articul" />
-                <ScalarProperty Name="id_naimenovanie" ColumnName="id_naimenovanie" />
-                <ScalarProperty Name="id_ed_izm" ColumnName="id_ed_izm" />
+                <ScalarProperty Name="idNaimenovanie" ColumnName="idNaimenovanie" />
+                <ScalarProperty Name="idUnit" ColumnName="idUnit" />
                 <ScalarProperty Name="price" ColumnName="price" />
-                <ScalarProperty Name="id_supplier" ColumnName="id_supplier" />
-                <ScalarProperty Name="id_manufacturer" ColumnName="id_manufacturer" />
-                <ScalarProperty Name="id_category" ColumnName="id_category" />
+                <ScalarProperty Name="idSupplier" ColumnName="idSupplier" />
+                <ScalarProperty Name="idManufacturer" ColumnName="idManufacturer" />
+                <ScalarProperty Name="idCategory" ColumnName="idCategory" />
                 <ScalarProperty Name="discount" ColumnName="discount" />
-                <ScalarProperty Name="count_sklad" ColumnName="count_sklad" />
+                <ScalarProperty Name="quantityWarehouse" ColumnName="quantityWarehouse" />
                 <ScalarProperty Name="description" ColumnName="description" />
                 <ScalarProperty Name="image" ColumnName="image" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="users">
-            <EntityTypeMapping TypeName="bimbimbimModel.users">
-              <MappingFragment StoreEntitySet="users">
-                <ScalarProperty Name="id_user" ColumnName="id_user" />
-                <ScalarProperty Name="id_role" ColumnName="id_role" />
-                <ScalarProperty Name="fio" ColumnName="fio" />
-                <ScalarProperty Name="login" ColumnName="login" />
-                <ScalarProperty Name="password" ColumnName="password" />
+          <EntitySetMapping Name="units">
+            <EntityTypeMapping TypeName="demkaModel.units">
+              <MappingFragment StoreEntitySet="units">
+                <ScalarProperty Name="idUnit" ColumnName="idUnit" />
+                <ScalarProperty Name="unit" ColumnName="unit" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="zakazy">
-            <EntityTypeMapping TypeName="bimbimbimModel.zakazy">
-              <MappingFragment StoreEntitySet="zakazy">
-                <ScalarProperty Name="id_tovar" ColumnName="id_tovar" />
-                <ScalarProperty Name="id_zakaz" ColumnName="id_zakaz" />
-                <ScalarProperty Name="articul" ColumnName="articul" />
-                <ScalarProperty Name="date_zakaz" ColumnName="date_zakaz" />
-                <ScalarProperty Name="date_dostavka" ColumnName="date_dostavka" />
-                <ScalarProperty Name="id_punkt" ColumnName="id_punkt" />
-                <ScalarProperty Name="id_user" ColumnName="id_user" />
-                <ScalarProperty Name="kod_poluch" ColumnName="kod_poluch" />
-                <ScalarProperty Name="id_status" ColumnName="id_status" />
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="demkaModel.users">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="idUser" ColumnName="idUser" />
+                <ScalarProperty Name="idRole" ColumnName="idRole" />
+                <ScalarProperty Name="fio" ColumnName="fio" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password" ColumnName="password" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

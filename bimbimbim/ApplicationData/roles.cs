@@ -14,7 +14,16 @@ namespace bimbimbim.ApplicationData
     
     public partial class roles
     {
-        public int id_role { get; set; }
-        public string role_name { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public roles()
+        {
+            this.users = new HashSet<users>();
+        }
+    
+        public int idRole { get; set; }
+        public string roleName { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<users> users { get; set; }
     }
 }

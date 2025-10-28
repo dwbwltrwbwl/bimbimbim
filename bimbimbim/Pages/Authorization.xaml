@@ -9,13 +9,14 @@
       Title="Authorization">
 
     <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-        <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Введите логин:" VerticalAlignment="Top" FontSize="18" FontFamily="Times New Roman" Margin="0,192,0,0"/>
-        <TextBox x:Name="TBLogin" HorizontalAlignment="Center" Margin="0,218,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="228" FontSize="18" FontFamily="Times New Roman"/>
-        <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Введите пароль:" VerticalAlignment="Top" FontSize="18" FontFamily="Times New Roman" Margin="0,246,0,0"/>
-        <PasswordBox x:Name="PBPassword" HorizontalAlignment="Center" Margin="0,272,0,0" VerticalAlignment="Top" Width="228" FontSize="18" FontFamily="Times New Roman"/>
-        <Button x:Name="ButtonLogIn" HorizontalAlignment="Center" Margin="0,306,0,0" VerticalAlignment="Top" Content="Войти" FontSize="18" FontFamily="Times New Roman" Width="228" Click="ButtonLogIn_Click"/>
-        <TextBlock HorizontalAlignment="Center" Margin="0,113,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Text="Авторизация" FontSize="36" FontFamily="Times New Roman"/>
-        <TextBlock HorizontalAlignment="Center" Margin="0,365,0,0" TextWrapping="Wrap" VerticalAlignment="Top" FontSize="18" FontFamily="Times New Roman"><Hyperlink Click="Hyperlink_Click">Войти как гость</Hyperlink></TextBlock>
+        
+        <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Введите логин:" VerticalAlignment="Top" Margin="0,192,0,0"/>
+        <TextBox x:Name="TBLogin" HorizontalAlignment="Center" Margin="0,218,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="228"/>
+        <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="Введите пароль:" VerticalAlignment="Top" Margin="0,246,0,0"/>
+        <PasswordBox x:Name="PBPassword" HorizontalAlignment="Center" Margin="0,272,0,0" VerticalAlignment="Top" Width="228" />
+        <Button x:Name="ButtonLogIn" HorizontalAlignment="Center" Margin="0,306,0,0" VerticalAlignment="Top" Content="Войти" Width="228" Click="ButtonLogIn_Click"/>
+        <TextBlock HorizontalAlignment="Center" Margin="0,113,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Text="Авторизация" FontSize="30"/>
+        <TextBlock HorizontalAlignment="Center" Margin="0,365,0,0" TextWrapping="Wrap" VerticalAlignment="Top" FontSize="15"><Hyperlink Click="Hyperlink_Click">Войти как гость</Hyperlink></TextBlock>
 
     </Grid>
 </Page>

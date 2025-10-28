@@ -14,10 +14,20 @@ namespace bimbimbim.ApplicationData
     
     public partial class users
     {
-        public int id_user { get; set; }
-        public Nullable<int> id_role { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public users()
+        {
+            this.orders = new HashSet<orders>();
+        }
+    
+        public int idUser { get; set; }
+        public int idRole { get; set; }
         public string fio { get; set; }
         public string login { get; set; }
         public string password { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<orders> orders { get; set; }
+        public virtual roles roles { get; set; }
     }
 }

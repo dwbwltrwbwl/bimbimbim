@@ -20,8 +20,8 @@ namespace bimbimbim.ApplicationData
             this.tovary = new HashSet<tovary>();
         }
     
-        public int id_category { get; set; }
-        public string category_name { get; set; }
+        public int idCategory { get; set; }
+        public string category { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<tovary> tovary { get; set; }

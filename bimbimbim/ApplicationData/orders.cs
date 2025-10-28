@@ -12,19 +12,22 @@ namespace bimbimbim.ApplicationData
     using System;
     using System.Collections.Generic;
     
-    public partial class zakazy
+    public partial class orders
     {
-        public int id_zakaz { get; set; }
-        public string articul { get; set; }
-        public Nullable<System.DateTime> date_zakaz { get; set; }
-        public Nullable<System.DateTime> date_dostavka { get; set; }
-        public Nullable<int> id_punkt { get; set; }
-        public Nullable<int> id_user { get; set; }
-        public Nullable<int> kod_poluch { get; set; }
-        public Nullable<int> id_status { get; set; }
-        public Nullable<int> id_tovar { get; set; }
+        public int idOrder { get; set; }
+        public Nullable<int> numberOrder { get; set; }
+        public Nullable<int> idTovar { get; set; }
+        public Nullable<int> quantity { get; set; }
+        public Nullable<System.DateTime> dateOrder { get; set; }
+        public Nullable<System.DateTime> dateDelivery { get; set; }
+        public Nullable<int> idPickUpPoint { get; set; }
+        public Nullable<int> idUser { get; set; }
+        public Nullable<int> code { get; set; }
+        public Nullable<int> idStatus { get; set; }
     
-        public virtual punkty_vydachy punkty_vydachy { get; set; }
+        public virtual pickUpPoints pickUpPoints { get; set; }
         public virtual statuses statuses { get; set; }
+        public virtual tovary tovary { get; set; }
+        public virtual users users { get; set; }
     }
 }

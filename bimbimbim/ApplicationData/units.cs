@@ -12,18 +12,18 @@ namespace bimbimbim.ApplicationData
     using System;
     using System.Collections.Generic;
     
-    public partial class punkty_vydachy
+    public partial class units
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public punkty_vydachy()
+        public units()
         {
-            this.zakazy = new HashSet<zakazy>();
+            this.tovary = new HashSet<tovary>();
         }
     
-        public int id_punkt { get; set; }
-        public string address { get; set; }
+        public int idUnit { get; set; }
+        public string unit { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<zakazy> zakazy { get; set; }
+        public virtual ICollection<tovary> tovary { get; set; }
     }
 }

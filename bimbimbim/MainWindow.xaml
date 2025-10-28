@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:bimbimbim"
         mc:Ignorable="d"
-        Title="ООО Обувь" Height="650" Width="850" Icon="/image/Icon.png">
+        Title="Авторизация" Height="650" Width="850" Icon="/Res/Icon.png">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="100"/>
@@ -13,7 +13,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Background="Chartreuse" Orientation="Horizontal">
-            <Image HorizontalAlignment="Left" Height="78" Margin="10,0,0,0" VerticalAlignment="Center" Width="86" Stretch="Fill" Source="/image/Icon.png"/>
+            <Image HorizontalAlignment="Left" Height="78" Margin="10,0,0,0" VerticalAlignment="Center" Width="86" Stretch="Fill" Source="/Res/Icon.png"/>
         </StackPanel>
         <Frame x:Name="frameMain" Content="Frame" Grid.Row="1" NavigationUIVisibility="Hidden"/>
 

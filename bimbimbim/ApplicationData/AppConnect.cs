@@ -8,7 +8,7 @@ namespace bimbimbim.ApplicationData
 {
     internal class AppConnect
     {
-        public static bimbimbimEntities1 model01;
+        public static demkaEntities model01;
         public static int idRole;
         public static int CurrentUserId { get; set; }
     }

@@ -14,34 +14,31 @@ namespace bimbimbim.ApplicationData
     
     public partial class tovary
     {
-        public string CurrentPhoto
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public tovary()
         {
-            get
-            {
-                if (String.IsNullOrEmpty(image) || String.IsNullOrWhiteSpace(image))
-                    return @"\image\picture.png";
-                else
-                    return @"\image\" + image;
-            }
+            this.orders = new HashSet<orders>();
         }
-        public int id_tovar { get; set; }
+    
+        public int idTovar { get; set; }
         public string articul { get; set; }
-        public Nullable<int> id_naimenovanie { get; set; }
-        public Nullable<int> id_ed_izm { get; set; }
+        public Nullable<int> idNaimenovanie { get; set; }
+        public Nullable<int> idUnit { get; set; }
         public Nullable<decimal> price { get; set; }
-        public Nullable<int> id_supplier { get; set; }
-        public Nullable<int> id_manufacturer { get; set; }
-        public Nullable<int> id_category { get; set; }
-        public Nullable<decimal> discount { get; set; }
-        public Nullable<int> count_sklad { get; set; }
+        public Nullable<int> idSupplier { get; set; }
+        public Nullable<int> idManufacturer { get; set; }
+        public Nullable<int> idCategory { get; set; }
+        public Nullable<double> discount { get; set; }
+        public Nullable<int> quantityWarehouse { get; set; }
         public string description { get; set; }
         public string image { get; set; }
     
         public virtual categories categories { get; set; }
-        public virtual ed_izms ed_izms { get; set; }
         public virtual manufacturers manufacturers { get; set; }
-        public virtual naimenovanies naimenovanies { get; set; }
+        public virtual names names { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<orders> orders { get; set; }
         public virtual suppliers suppliers { get; set; }
-        public string BackgroundColor { get; internal set; }
+        public virtual units units { get; set; }
     }
 }

@@ -24,7 +24,7 @@ namespace bimbimbim
         public MainWindow()
         {
             InitializeComponent();
-            AppConnect.model01 = new bimbimbimEntities1();
+            AppConnect.model01 = new demkaEntities();
             AppFrame.frmMain = frameMain;
             frameMain.Navigate(new Pages.Authorization());
         }
